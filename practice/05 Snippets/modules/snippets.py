@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 
 # Визуализация сниппетов
-def plot_snippets(ts, snippets):
+def plot_snippets(ts, snippets, save_path=None):
     with plt.rc_context(
         {
             "lines.linewidth": 2,
@@ -41,5 +41,8 @@ def plot_snippets(ts, snippets):
         ax_labels.axis("off")
         ax_main.legend(prop={"size": 16}, loc="upper right")
         plt.tight_layout()
+        # сохраняем до show(): после show фигура в ноутбуке может уже быть закрыта
+        if save_path is not None:
+            fig.savefig(save_path, dpi=130, bbox_inches="tight")
         plt.show()
     return ax_main
